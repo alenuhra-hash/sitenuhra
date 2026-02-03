@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUHRA - Os Ritmos da Fé</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,900;1,9..144,200&family=DM+Sans:wght@400;500;700&display=swap');
+        
+        :root {
+            --accent: #E8744F;
+            --accent-light: #F4A582;
+            --dark: #0A0A0A;
+            --off-white: #FAF9F6;
+            --gray: #6B6B6B;
+            --light-gray: #E5E5E5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--off-white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* BANNER DE LANÇAMENTO */
+        .launch-banner {
+            width: 100%;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .launch-banner-link {
+            display: block;
+            position: relative;
+        }
+        
+        .launch-banner-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            background: linear-gradient(120deg, var(--accent) 0%, #C65D3B 50%, var(--dark) 100%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .launch-banner-link:hover .launch-banner-image {
+            transform: scale(1.03);
+        }
+        
+        .banner-hover-badge {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            background: var(--dark);
+            color: var(--off-white);
+            padding: 18px 40px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        
+        .launch-banner-link:hover .banner-hover-badge {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            place-items: center;
+            padding: 80px 40px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .eyebrow {
+            font-size: 14px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(4rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 0.95;
+            margin-bottom: 30px;
+            font-variation-settings: "opsz" 144;
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 500px;
+            font-weight: 400;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .cta-primary {
+            background: var(--dark);
+            color: var(--off-white);
+            padding: 22px 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        
+        .cta-primary:hover::before {
+            left: 0;
+        }
+        
+        .cta-secondary {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            position: relative;
+        }
+        
+        .cta-secondary::after {
+            content: '→';
+            margin-left: 10px;
+            transition: margin-left 0.3s ease;
+        }
+        
+        .cta-secondary:hover::after {
+            margin-left: 15px;
+        }
+        
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .floating-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--dark);
+            color: var(--off-white);
+            padding: 30px;
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        /* ABOUT SECTION */
+        .about {
+            padding: 120px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .section-label {
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+        
+        .large-text {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.3;
+            font-weight: 400;
+            margin-bottom: 40px;
+            font-variation-settings: "opsz" 72;
+        }
+        
+        .body-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--gray);
+            max-width: 700px;
+        }
+        
+        .body-text p {
+            margin-bottom: 24px;
+        }
+        
+        /* MUSIC SECTION */
+        .music {
+            background: var(--dark);
+            color: var(--off-white);
+            padding: 120px 40px;
+        }
+        
+        .music-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+        
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            font-variation-settings: "opsz" 144;
+        }
+        
+        .section-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            max-width: 400px;
+        }
+        
+        /* GRID DE LANÇAMENTOS */
+        .releases-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 80px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .release-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .release-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .release-card.featured {
+            grid-row: span 2;
+        }
+        
+        .release-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+        }
+        
+        .release-card.featured .release-cover {
+            aspect-ratio: 1;
+        }
+        
+        .release-info {
+            padding: 30px;
+        }
+        
+        .release-card.featured .release-info {
+            padding: 40px;
+        }
+        
+        .release-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            margin-bottom: 20px;
+        }
+        
+        .release-title {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .release-card.featured .release-title {
+            font-size: 36px;
+        }
+        
+        .release-meta {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+        
+        .release-platforms {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .platform-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.05);
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .platform-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        /* SEÇÃO STREAMING */
+        .streaming-section {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 60px;
+            text-align: center;
+        }
+        
+        .streaming-label {
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 30px;
+        }
+        
+        .streaming-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .streaming-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 24px 32px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-decoration: none;
+            color: var(--off-white);
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+        
+        .streaming-btn:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .streaming-icon {
+            font-size: 32px;
+        }
+        
+        .streaming-name {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        /* ESTUDOS SECTION */
+        .estudos {
+            padding: 120px 40px;
+        }
+        
+        .estudos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .estudos-header {
+            margin-bottom: 80px;
+        }
+        
+        .estudos-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-variation-settings: "opsz" 144;
+        }
+        
+        .estudos-intro {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+        }
+        
+        .estudos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .estudo-card {
+            border: 1px solid var(--light-gray);
+            padding: 50px 40px;
+            transition: all 0.4s ease;
+            background: white;
+        }
+        
+        .estudo-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+        
+        .estudo-verse {
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .estudo-title {
+            font-family: 'Fraunces', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .estudo-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .estudo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: gap 0.3s ease;
+        }
+        
+        .estudo-link:hover {
+            gap: 15px;
+        }
+        
+        /* VIDEOS SECTION */
+        .videos {
+            background: var(--off-white);
+            padding: 120px 40px;
+        }
+        
+        .videos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .video-large {
+            aspect-ratio: 16/10;
+            background: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .video-small {
+            aspect-ratio: 16/10;
+            background: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,10,10,0.3);
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-large:hover .video-overlay,
+        .video-small:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .play-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 32px;
+            color: white;
+        }
+        
+        /* PRESS KIT SECTION */
+        .presskit {
+            background: white;
+            padding: 120px 40px;
+        }
+        
+        .presskit-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .presskit-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .presskit-intro {
+            font-size: 20px;
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+        
+        .presskit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .presskit-item {
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+        
+        .presskit-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .presskit-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .presskit-item h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .presskit-item p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        .presskit-cta {
+            text-align: center;
+        }
+        
+        .presskit-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 24px 50px;
+            background: var(--dark);
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+        
+        .presskit-download:hover {
+            background: var(--accent);
+        }
+        
+        .download-icon {
+            font-size: 24px;
+        }
+        
+        .presskit-note {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 15px;
+        }
+        
+        /* CONTACT SECTION */
+        .contact {
+            background: var(--dark);
+            color: var(--off-white);
+            padding: 120px 40px;
+        }
+        
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+        
+        .contact-info h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+        
+        .contact-info p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-method {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--off-white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 22px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: var(--accent-light);
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: rgba(255,255,255,0.5);
+            padding: 60px 40px 40px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .social-link {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.05);
+            display: grid;
+            place-items: center;
+            text-decoration: none;
+            color: var(--off-white);
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .releases-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .release-card.featured {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            
+            .estudos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .presskit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-split {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .launch-banner-image {
+                height: 300px;
+            }
+            
+            .hero {
+                padding: 60px 24px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .about,
+            .music,
+            .estudos,
+            .videos,
+            .presskit,
+            .contact {
+                padding: 80px 24px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .releases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .release-card.featured {
+                grid-column: span 1;
+            }
+            
+            .streaming-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .presskit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BANNER DE LANÇAMENTO -->
+    <div class="launch-banner">
+        <a href="#music" class="launch-banner-link">
+            <img src="banner-aleluiado-1920x500.jpg" class="launch-banner-image" alt="Aleluiado - Novo Single Disponível Agora" />
+            <span class="banner-hover-badge">Ouça Agora</span>
+        </a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="eyebrow">Novo Artista Gospel</p>
+                <h1 class="hero-title">OS RITMOS DA FÉ</h1>
+                <p class="hero-subtitle">Conheça Nuhra, o novo som que transforma adoração em arte contemporânea.</p>
+                <div class="hero-cta">
+                    <a href="#music" class="cta-primary">Ouvir Agora</a>
+                    <a href="#sobre" class="cta-secondary">Conheça a história</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="hero-nuhra-900x1200.jpg" class="hero-image" alt="NUHRA - Artista Gospel" />
+                <div class="floating-badge">NUHRA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="sobre">
+        <p class="section-label">Quem é Nuhra</p>
+        <h2 class="large-text">Há alguns meses, minha vida mudou completamente. Descobri um chamado que eu nem sabia que existia.</h2>
+        <div class="body-text">
+            <p>Hoje eu faço música gospel. E cada nota é parte da minha história de transformação.</p>
+            <p>Se você também já sentiu que Deus te surpreendeu... Que algo maior te chamou pra um novo caminho... Fica por aqui. <strong>Essa jornada tá só começando.</strong></p>
+        </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="music" id="music">
+        <div class="music-container">
+            <div class="section-header">
+                <h2 class="section-title">Discografia</h2>
+                <p class="section-subtitle">Explore todos os lançamentos</p>
+            </div>
+            
+            <!-- GRID DE LANÇAMENTOS -->
+            <div class="releases-grid">
+                <div class="release-card featured">
+                    <img src="capa-aleluiado-800x800.jpg" class="release-cover" alt="Aleluiado - Capa do Single" />
+                    <div class="release-info">
+                        <span class="release-badge">Novo Single</span>
+                        <h3 class="release-title">Aleluiado</h3>
+                        <p class="release-meta">Single • 2026</p>
+                        <div class="release-platforms">
+                            <a href="#" class="platform-link">🎧 Spotify</a>
+                            <a href="#" class="platform-link">▶️ YouTube</a>
+                            <a href="#" class="platform-link">🎵 Deezer</a>
+                            <a href="#" class="platform-link">🍎 Apple</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO "OUÇA EM" -->
+            <div class="streaming-section">
+                <p class="streaming-label">Disponível em todas as plataformas</p>
+                <div class="streaming-links">
+                    <a href="#" class="streaming-btn">
+                        <span class="streaming-icon">🎧</span>
+                        <span class="streaming-name">Spotify</span>
+                    </a>
+                    <a href="#" class="streaming-btn">
+                        <span class="streaming-icon">▶️</span>
+                        <span class="streaming-name">YouTube Music</span>
+                    </a>
+                    <a href="#" class="streaming-btn">
+                        <span class="streaming-icon">🎵</span>
+                        <span class="streaming-name">Deezer</span>
+                    </a>
+                    <a href="#" class="streaming-btn">
+                        <span class="streaming-icon">🍎</span>
+                        <span class="streaming-name">Apple Music</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTUDOS -->
+    <section class="estudos" id="estudos">
+        <div class="estudos-container">
+            <div class="estudos-header">
+                <h2 class="estudos-title">Estudos Bíblicos</h2>
+                <p class="estudos-intro">Entenda o significado e a mensagem por trás de cada música</p>
+            </div>
+            <div class="estudos-grid">
+                <div class="estudo-card">
+                    <p class="estudo-verse">Isaías 40:31</p>
+                    <h3 class="estudo-title">Aleluiado</h3>
+                    <p class="estudo-desc">Descubra como a esperança em Deus renova nossas forças e nos faz voar como águias.</p>
+                    <a href="estudo-aleluiado.html" class="estudo-link">Ler Estudo →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section class="videos" id="videos">
+        <div class="videos-container">
+            <div class="section-header" style="border-bottom: 1px solid var(--light-gray);">
+                <h2 class="section-title" style="color: var(--dark);">Videoclipes</h2>
+                <p class="section-subtitle" style="color: var(--gray);">Assista aos clipes e bastidores</p>
+            </div>
+            <div class="videos-grid">
+                <div class="video-large">
+                    <img src="video-aleluiado-1600x1000.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Aleluiado - Videoclipe" />
+                    <div class="video-overlay">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESS KIT -->
+    <section class="presskit" id="presskit">
+        <div class="presskit-container">
+            <div class="section-header" style="border-bottom: 1px solid var(--light-gray);">
+                <h2 class="section-title" style="color: var(--dark);">Press Kit</h2>
+                <p class="section-subtitle" style="color: var(--gray);">Material para imprensa e produtores</p>
+            </div>
+            
+            <div class="presskit-content">
+                <p class="presskit-intro">Produtores, igrejas, mídia e parceiros: baixe o material completo com biografia, fotos em alta resolução e rider técnico.</p>
+                
+                <div class="presskit-grid">
+                    <div class="presskit-item">
+                        <div class="presskit-icon">📄</div>
+                        <h3>Biografia</h3>
+                        <p>História completa, conquistas e informações sobre o artista</p>
+                    </div>
+                    <div class="presskit-item">
+                        <div class="presskit-icon">📸</div>
+                        <h3>Fotos Alta Resolução</h3>
+                        <p>Acervo de imagens profissionais para divulgação</p>
+                    </div>
+                    <div class="presskit-item">
+                        <div class="presskit-icon">🎵</div>
+                        <h3>Músicas & Letras</h3>
+                        <p>Discografia completa e letras para referência</p>
+                    </div>
+                    <div class="presskit-item">
+                        <div class="presskit-icon">🎤</div>
+                        <h3>Rider Técnico</h3>
+                        <p>Especificações técnicas para apresentações</p>
+                    </div>
+                </div>
+                
+                <div class="presskit-cta">
+                    <a href="#" class="presskit-download">
+                        <span class="download-icon">⬇</span>
+                        <span class="download-text">Baixar Press Kit Completo (PDF)</span>
+                    </a>
+                    <p class="presskit-note">Arquivo de 8MB • Atualizado em Janeiro 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contato">
+        <div class="contact-container">
+            <div class="contact-split">
+                <div class="contact-info">
+                    <h2>Vamos conversar?</h2>
+                    <p>Entre em contato para shows, parcerias ou apenas para dizer olá</p>
+                    <div class="contact-methods">
+                        <a href="#" class="contact-method">📧 Email</a>
+                        <a href="#" class="contact-method">💬 WhatsApp</a>
+                        <a href="#" class="contact-method">📱 Instagram DM</a>
+                    </div>
+                </div>
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem</label>
+                        <textarea required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-social">
+            <a href="#" class="social-link">📱</a>
+            <a href="#" class="social-link">▶️</a>
+            <a href="#" class="social-link">🎵</a>
+            <a href="#" class="social-link">🎧</a>
+        </div>
+        <p><strong>NUHRA</strong> - Os Ritmos da Fé © 2026</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Form submit
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado pela mensagem! Em breve entraremos em contato.');
+            this.reset();
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.estudo-card, .platform-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
